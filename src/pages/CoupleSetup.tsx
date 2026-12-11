@@ -27,6 +27,11 @@ export default function CoupleSetup() {
             <h1 className="font-display text-2xl font-bold">Olá, {firstName(d.me.name)}!</h1>
           </div>
         </div>
+        {app.mode === 'demo' && (
+          <div className="rounded-xl border border-amber-400/50 bg-amber-400/10 p-3 text-sm text-amber-100" data-testid="demo-couple-warning">
+            <b>⚠️ Modo demonstração:</b> o código do casal só funciona <b>neste aparelho</b>. Para conectar o celular do seu parceiro, o app precisa estar ligado ao servidor (Supabase).
+          </div>
+        )}
         <p className="text-white/65">Para começar as missões, conecte sua conta à do seu parceiro. Um de vocês cria o casal e envia o código; o outro entra com ele.</p>
 
         <div className="hud-panel hud-corner page-in space-y-3 p-5">

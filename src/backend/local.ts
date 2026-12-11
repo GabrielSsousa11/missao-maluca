@@ -133,7 +133,13 @@ export function createLocalBackend(): Backend {
         if (patch.avatar_url !== undefined) p.avatar_url = patch.avatar_url;
       }),
     createCouple: () => mutate((db, uid) => void E.createCouple(db, uid)),
-    joinCouple: (code) => mutate((db, uid) => E.joinCouple(db, uid, code)),
+    joinCouple: (code) =>
+      mutate((db, uid) => E.joinCouple(db, uid, code)).catch((e: Error) => {
+        if (/inválido/.test(e.message)) {
+          throw new GameError('Código não encontrado neste aparelho. No modo demonstração o código só funciona no mesmo celular/navegador — para conectar dois celulares é preciso configurar o Supabase.');
+        }
+        throw e;
+      }),
     updateCouple: (patch) =>
       mutate((db, uid) => {
         const me = db.profiles.find((x) => x.id === uid)!;
