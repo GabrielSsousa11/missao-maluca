@@ -1,0 +1,11 @@
+{
+  "name": "LOVE QUEST",
+  "short_name": "LOVE QUEST",
+  "description": "Missões, desafios e recompensas para casais.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07060b",
+  "theme_color": "#07060b",
+  "orientation": "portrait",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
