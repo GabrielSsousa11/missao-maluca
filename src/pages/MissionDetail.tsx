@@ -6,6 +6,7 @@ import { StatusChip, useDistance } from '../components/MissionCard';
 import { Avatar, Empty, formatDateTime, PageHeader, Sheet, timeLeft } from '../components/ui';
 import { CATEGORIES, DIFFICULTIES, effectiveStatus, firstName } from '../lib/game';
 import { directionsUrl, osmUrl } from '../lib/geo';
+import { openExternal } from '../lib/native';
 import { useApp, useData } from '../state/app';
 import { useGeo } from '../state/geo';
 
@@ -126,10 +127,10 @@ export default function MissionDetail() {
               )}
             </p>
             <div className="grid grid-cols-2 gap-2">
-              <a className="btn-cyan !py-2.5 text-xs" href={directionsUrl(m.lat, m.lng)} target="_blank" rel="noreferrer">
+              <a className="btn-cyan !py-2.5 text-xs" href={directionsUrl(m.lat, m.lng)} onClick={(e) => { e.preventDefault(); openExternal(directionsUrl(m.lat!, m.lng!)); }} rel="noreferrer">
                 🧭 Navegar
               </a>
-              <a className="btn-ghost !py-2.5 text-xs" href={osmUrl(m.lat, m.lng)} target="_blank" rel="noreferrer">
+              <a className="btn-ghost !py-2.5 text-xs" href={osmUrl(m.lat, m.lng)} onClick={(e) => { e.preventDefault(); openExternal(osmUrl(m.lat!, m.lng!)); }} rel="noreferrer">
                 Ver no OSM
               </a>
             </div>

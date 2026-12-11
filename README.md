@@ -47,6 +47,20 @@ Abra `http://localhost:5173`. No celular, use o IP da máquina na mesma rede (`n
 
 **2. Modo demonstração** — usado automaticamente quando o `.env` não está configurado. Uma faixa amarela avisa isso em todas as telas. Contas e dados ficam **somente no `localStorage` deste navegador**; nada é enviado a servidores. Para testar o casal: crie a primeira conta e o casal, abra **outra aba**, toque em *Perfil → Sair da conta*, abra o link de convite e crie a conta do parceiro. As abas sincronizam entre si.
 
+## App Android (APK)
+
+O projeto Android fica em `android/` (Capacitor). Para gerar o APK (requer JDK 21, Android SDK com plataforma 37 e Node 24 para a CLI do Capacitor):
+
+```bash
+npm run build && npx cap sync android
+```
+
+```bash
+cd android && ./gradlew assembleDebug
+```
+
+O arquivo sai em `android/app/build/outputs/apk/debug/app-debug.apk`. Configure o `.env` **antes** do `npm run build` para o APK usar o Supabase; sem ele, o APK roda em modo demonstração (dados só no aparelho). Para publicar na Play Store, gere um build de release assinado com sua própria chave (`./gradlew bundleRelease`).
+
 ## Segurança (Supabase)
 
 - **Row Level Security** em todas as tabelas: cada usuário só lê o próprio perfil, o do parceiro e os dados do próprio casal; notificações são visíveis apenas ao destinatário.

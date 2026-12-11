@@ -1,3 +1,4 @@
+import { isNative } from '../lib/native';
 import { useData } from '../state/app';
 import { useUI } from '../state/ui';
 
@@ -12,10 +13,12 @@ export function InviteCard({ compact = false }: { compact?: boolean }) {
   const code = d.couple.invite_code;
   const link = inviteLink(code);
   async function share() {
-    const text = `💘 Bora jogar LOVE QUEST comigo? Use o código ${code} ou abra: ${link}`;
+    const text = isNative
+      ? `💘 Bora jogar LOVE QUEST comigo? Instale o app e use o código ${code} para entrar no nosso casal.`
+      : `💘 Bora jogar LOVE QUEST comigo? Use o código ${code} ou abra: ${link}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'LOVE QUEST', text, url: link });
+        await navigator.share(isNative ? { title: 'LOVE QUEST', text } : { title: 'LOVE QUEST', text, url: link });
         return;
       } catch {
         return;
@@ -47,6 +50,7 @@ export function InviteCard({ compact = false }: { compact?: boolean }) {
           Enviar
         </button>
       </div>
+      {!isNative && (
       <button
         className="w-full truncate text-left text-xs text-white/40 underline"
         onClick={async () => {
@@ -60,6 +64,7 @@ export function InviteCard({ compact = false }: { compact?: boolean }) {
       >
         🔗 {link}
       </button>
+      )}
     </div>
   );
 }

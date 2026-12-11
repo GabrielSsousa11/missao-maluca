@@ -6,6 +6,7 @@ import { StatusChip, useDistance } from '../components/MissionCard';
 import { CATEGORIES, CATEGORY_IDS, effectiveStatus, firstName, isActive } from '../lib/game';
 import { directionsUrl, haversineKm } from '../lib/geo';
 import type { CategoryId, Mission } from '../lib/types';
+import { openExternal } from '../lib/native';
 import { useData } from '../state/app';
 import { useGeo } from '../state/geo';
 
@@ -154,7 +155,7 @@ function SelectedCard({ m, onClose, meId, partnerName }: { m: Mission; onClose: 
         <Link to={`/missoes/${m.id}`} className="btn-primary !py-2.5 text-xs">
           Ver missão
         </Link>
-        <a href={directionsUrl(m.lat!, m.lng!)} target="_blank" rel="noreferrer" className={`btn-cyan !py-2.5 text-xs ${s === 'approved' ? 'opacity-60' : ''}`}>
+        <a href={directionsUrl(m.lat!, m.lng!)} onClick={(e) => { e.preventDefault(); openExternal(directionsUrl(m.lat!, m.lng!)); }} rel="noreferrer" className={`btn-cyan !py-2.5 text-xs ${s === 'approved' ? 'opacity-60' : ''}`}>
           🧭 Navegar
         </a>
       </div>

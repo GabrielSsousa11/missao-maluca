@@ -1,0 +1,6 @@
+{
+  "appId": "app.lovequest.mobile",
+  "appName": "LOVE QUEST",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#07060b" }
+}
